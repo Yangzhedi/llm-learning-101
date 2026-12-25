@@ -90,7 +90,13 @@ CHAIN = [
     ("注意力输出", ["07", "08", "09"], ["[0.6, 0.32, 0.0, 1.2]"]),
     ("FFN 输出", ["08", "09"], ["[0.6, 0.32, 0.0, 1.2, 2.0, 0.8]"]),
     ("“好”的编号", ["05", "09"], ["321"]),
+    ("默认概率表回扣", ["04", "09", "11", "13"], ["0.62", "0.15"]),
+    ("主线 3 词注意力次数", ["12"], ["pair_checks / 6"]),
 ]
+
+expected_all = [f"{i:02d}" for i in range(1, 16)]
+if done != expected_all:
+    fail(f"全书 15 节应全部为 done，当前 done={done}")
 for name, chapters, needles in CHAIN:
     for cid in chapters:
         if cid not in done:

@@ -27,8 +27,7 @@ src/
 │   ├── boards.ts        # 每节固定的 6 个板块
 │   └── glossary.ts      # 白话词典
 ├── chapters/
-│   ├── ch01 … ch09.tsx  # ✅ 已完成（六板块）
-│   └── ch10 … ch15.tsx  # ✍️ 预留骨架（按六板块展示写作蓝图）
+│   └── ch01 … ch15.tsx  # ✅ 全书 4 篇 15 节全部完成（统一六板块）
 ├── components/
 │   ├── Layout.tsx / Sidebar.tsx / ChapterPage.tsx / BoardRail.tsx
 │   ├── Pipeline.tsx     # TokenChip、Token 流过机器条、流水线图、首页主视觉

@@ -310,6 +310,43 @@ export const GLOSSARY: GlossaryEntry[] = [
     chapter: '12',
   },
 
+  {
+    id: 'base-model', term: '基座模型', en: 'Base Model', category: '训练与能力',
+    plain: '只做完预训练、还没学过问答格式和做人规矩的“毛坯接龙机”：满肚子知识，但只会顺着网页腔调往下续写。',
+    chapter: '10',
+  },
+  {
+    id: 'reward-model', term: '奖励模型', en: 'Reward Model', category: '训练与能力',
+    plain: '对齐阶段训练出来的“裁判模型”：模仿人类评委的口味，给模型写出的整段回答打好坏分。',
+    chapter: '10',
+  },
+  {
+    id: 'alignment', term: '对齐', en: 'Alignment', category: '训练与能力',
+    plain: '把模型调教得符合人类的真实意图和安全底线——既答到点子上，又不教坏人、不乱说话。',
+    chapter: '10',
+  },
+  {
+    id: 'grounding', term: '有据可依', en: 'Grounding', aliases: ['锚定'], category: '训练与能力',
+    plain: '让模型紧扣你给它的真实参考资料作答，而不是单靠旋钮里的模糊印象自由发挥，是防幻觉的核心手段。',
+    chapter: '11',
+  },
+  {
+    id: 'quantization', term: '量化', en: 'Quantization', category: '训练与能力',
+    plain: '把每个旋钮的小数从高精度的 2 字节压缩到 1 字节甚至 0.5 字节（4-bit），牺牲一丁点精度，让显存占用减半甚至降到四分之一。',
+    example: '7B 模型常规约需 14 GB 显存，4-bit 量化后约 3.5~4 GB 就能跑。',
+    chapter: '12',
+  },
+  {
+    id: 'kv-cache', term: '键值缓存', en: 'KV Cache', category: '训练与能力',
+    plain: '自回归每接一个新字时，把前面所有词已经算好的标签 K 和内容 V 缓存在显存里直接复用，不用每步从头重算——用显存换速度。',
+    chapter: '12',
+  },
+  {
+    id: 'moe', term: '混合专家', en: 'Mixture of Experts, MoE', category: '训练与能力',
+    plain: '把每层的 FFN 便签墙拆成很多间“专科诊室”，每个词只去最对口的两三间。总旋钮极多（知识面广），但每步实际算的很少（速度快）。',
+    chapter: '12',
+  },
+
   // ── 应用 ──
   {
     id: 'prompt', term: '提示词', en: 'Prompt', category: '应用',
@@ -328,7 +365,37 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     id: 'agent', term: '智能体', en: 'Agent', category: '应用',
-    plain: '让模型循环地“想一步 → 调工具做一步 → 看结果”，直到完成任务的系统。',
+    plain: '让模型循环地“想一步 → 调工具做一步 → 看结果 → 再想下一步”，直到完成复杂任务的系统。',
+    chapter: '15',
+  },
+  {
+    id: 'system-prompt', term: '系统提示词', en: 'System Prompt', category: '应用',
+    plain: 'AI 产品在你的第一句话前面悄悄拼进去的“幕后总设定”（身份、语气、安全规矩、今天的日期）。',
+    chapter: '13',
+  },
+  {
+    id: 'few-shot', term: '少样本提示', en: 'Few-shot Prompting', category: '应用',
+    plain: '在提示词里先摆两三个“输入 → 理想输出”的样板，让自注意力顺着样板格式继续往下接。',
+    chapter: '13',
+  },
+  {
+    id: 'cot', term: '思维链', en: 'Chain-of-Thought, CoT', category: '应用',
+    plain: '让模型先把中间推导步骤一步步写出来再给最终答案——相当于拿输出框当外接草稿纸。',
+    chapter: '13',
+  },
+  {
+    id: 'chunk', term: '文档切片', en: 'Chunk', category: '应用',
+    plain: 'RAG 里先把长文档切成的几百字一小段，方便精准检索，也不会一下子塞爆上下文窗口。',
+    chapter: '14',
+  },
+  {
+    id: 'vector-db', term: '向量数据库', en: 'Vector Database', category: '应用',
+    plain: '专门存放所有文档切片的特征表（向量）、并能快速算出“哪几段和用户提问的特征表最像”的资料库。',
+    chapter: '14',
+  },
+  {
+    id: 'mcp', term: 'MCP 协议', en: 'Model Context Protocol', category: '应用',
+    plain: '给大模型连接外部工具和数据源定的一套“统一 USB 插头标准”，工具写一次就能接进各种 AI 软件。',
     chapter: '15',
   },
 ]

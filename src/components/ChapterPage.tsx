@@ -141,10 +141,21 @@ export function ChapterPage({ id }: { id: string }) {
         </div>
 
         <footer className="no-print mt-16 border-t border-line pt-8">
-          {next && (
+          {next ? (
             <div style={cv('var(--rose)')} className="c-tint mb-8 rounded-xl border border-dashed px-5 py-4">
               <div className="c-text text-xs font-bold">🧱 下一节要解决的卡点</div>
               <p className="mt-1 text-[0.98rem] leading-relaxed text-ink">{next.teaser}</p>
+            </div>
+          ) : (
+            <div style={cv('var(--green)')} className="c-tint mb-8 rounded-xl border border-dashed px-5 py-4">
+              <div className="c-text text-xs font-bold">🎉 全书 15 节完结</div>
+              <p className="mt-1 text-[0.98rem] leading-relaxed text-ink">
+                恭喜你从零走完了整台大语言模型！现在不妨回到{' '}
+                <a href={href.overview()} className="font-semibold text-brand underline underline-offset-2">
+                  一页看懂 LLM 全景图
+                </a>
+                ，试着指着上面每一站讲给身边的朋友听——能讲明白，这本书就真正变成你自己的本事了。
+              </p>
             </div>
           )}
           <div className="flex justify-center">

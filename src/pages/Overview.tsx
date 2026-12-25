@@ -68,29 +68,30 @@ export default function Overview() {
           ]}
         />
 
-        <h2 id="growth">模型的成长三部曲</h2>
-        <Figure caption="详见第 10 节">
+        <h2 id="growth">模型的成长与能力边界</h2>
+        <Figure caption={<>成长三部曲详见 <a className="link" href={href.chapter('10')}>第 10 节</a>；为什么会编瞎话（幻觉）见 <a className="link" href={href.chapter('11')}>第 11 节</a>；7B/70B 与上下文窗口上限见 <a className="link" href={href.chapter('12')}>第 12 节</a></>}>
           <StepFlow
             steps={[
-              { label: '预训练', sub: '博览群书：学会接龙' },
-              { label: '微调 SFT', sub: '刷辅导题：学会答题' },
-              { label: '对齐 RLHF', sub: '学规矩：有用又靠谱', color: 'var(--brand)' },
+              { label: '预训练', sub: '博览群书：攒下知识' },
+              { label: '微调 SFT', sub: '刷示范卷：学会答题' },
+              { label: '对齐 RLHF', sub: '学分寸：有用又守底线', color: 'var(--brand)' },
             ]}
           />
         </Figure>
 
         <h2 id="apps">应用层：都在流水线的“外面”做文章</h2>
-        <p>第四篇讲的三种应用技巧，都没有改动机器内部，而是在输入和输出上动脑筋：</p>
+        <p>第四篇讲的三种实战手段，都没有改动机器内部的旋钮，而是在第 ① 站和第 ⑥ 站外面搭系统：</p>
         <DataTable
           columns={[
-            { key: 'name', label: '技巧' },
-            { key: 'where', label: '动了哪里' },
+            { key: 'name', label: '技巧', nowrap: true },
+            { key: 'where', label: '动了哪里', nowrap: true },
             { key: 'plain', label: '一句话' },
+            { key: 'ch', label: '详解', align: 'center', nowrap: true },
           ]}
           rows={[
-            { name: 'Prompt 提示词', where: '① 输入', plain: '把接龙的开头铺好，让后面接得更准' },
-            { name: 'RAG 外挂知识库', where: '① 输入之前', plain: '先翻书，把相关资料塞进输入' },
-            { name: 'Tool Calling / Agent', where: '⑥ 输出 → ① 输入', plain: '输出“我要用工具”，执行后把结果接回输入，循环' },
+            { name: 'Prompt 提示词', where: '① 输入', plain: '把接龙的前文轨道铺好，或借输出框当草稿纸', ch: <a className="link" href={href.chapter('13')}>第 13 节</a> },
+            { name: 'RAG 外挂知识库', where: '① 输入之前', plain: '先用词向量点积搜出相关段落塞进输入，闭卷变开卷', ch: <a className="link" href={href.chapter('14')}>第 14 节</a> },
+            { name: 'Tool Calling / Agent', where: '⑥ 输出 → ① 输入', plain: '模型递调用纸条，外部程序真执行并把结果拼回输入循环', ch: <a className="link" href={href.chapter('15')}>第 15 节</a> },
           ]}
         />
 
