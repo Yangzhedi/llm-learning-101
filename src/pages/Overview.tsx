@@ -2,6 +2,7 @@ import { MAIN_TOKENS, ANSWER_TOKEN } from '../data/pipeline'
 import { PipelineDiagram, TokenChip } from '../components/Pipeline'
 import { Callout, DataTable, Figure, StepFlow, Term } from '../components/content'
 import { href } from '../lib/router'
+import { BackToChapter } from '../components/BackToChapter'
 
 /** 常驻页：一页看懂 LLM 全景图 */
 export default function Overview() {
@@ -99,6 +100,7 @@ export default function Overview() {
           <p>每学完一节，回到这里找到它的位置，问自己：“这一站的输入是什么形态？输出变成了什么形态？它解决了前一站留下的什么问题？”三个问题答得上来，这一节就真懂了。</p>
         </Callout>
       </div>
+      <BackToChapter />
     </article>
   )
 }

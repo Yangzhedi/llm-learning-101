@@ -1,7 +1,8 @@
 import { useEffect, type ReactNode } from 'react'
 import { CodeBlock, DataTable } from '../components/content'
 import { CHAPTER_MAP } from '../data/curriculum'
-import { href } from '../lib/router'
+import { href, syncCurrentScroll } from '../lib/router'
+import { BackToChapter } from '../components/BackToChapter'
 import { cv } from '../lib/color'
 
 /**
@@ -341,17 +342,18 @@ for step in [1, 2, 5, 10]:          # 看看第 1、2、5、10 步全部走对�
   },
 ]
 
-export default function MathSheet({ topic }: { topic?: string }) {
+export default function MathSheet({ topic, isPop }: { topic?: string; isPop?: boolean }) {
   useEffect(() => {
-    if (!topic) return
+    if (!topic || isPop) return
     const el = document.getElementById(`m-${topic}`)
     if (el) {
       el.scrollIntoView({ block: 'start' })
+      syncCurrentScroll()
       el.classList.add('ring-2', 'ring-violet')
       const t = setTimeout(() => el.classList.remove('ring-2', 'ring-violet'), 1800)
       return () => clearTimeout(t)
     }
-  }, [topic])
+  }, [topic, isPop])
 
   return (
     <article>
@@ -404,6 +406,7 @@ export default function MathSheet({ topic }: { topic?: string }) {
           </section>
         ))}
       </div>
+      <BackToChapter />
     </article>
   )
 }

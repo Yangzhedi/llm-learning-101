@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { GLOSSARY, GLOSSARY_CATEGORIES, type GlossaryEntry } from '../data/glossary'
 import { CHAPTER_MAP } from '../data/curriculum'
-import { href } from '../lib/router'
+import { href, syncCurrentScroll } from '../lib/router'
+import { BackToChapter } from '../components/BackToChapter'
 
 function matches(g: GlossaryEntry, q: string) {
   if (!q) return true
@@ -9,21 +10,22 @@ function matches(g: GlossaryEntry, q: string) {
   return hay.includes(q.toLowerCase())
 }
 
-export default function Glossary({ term }: { term?: string }) {
+export default function Glossary({ term, isPop }: { term?: string; isPop?: boolean }) {
   const [q, setQ] = useState('')
   const list = useMemo(() => GLOSSARY.filter((g) => matches(g, q.trim())), [q])
 
-  // 从正文点进来时，滚到对应词条并闪一下
+  // 从正文点进来时（非浏览器后退），滚到对应词条并闪一下
   useEffect(() => {
-    if (!term) return
+    if (!term || isPop) return
     const el = document.getElementById(`term-${term}`)
     if (el) {
       el.scrollIntoView({ block: 'center' })
+      syncCurrentScroll()
       el.classList.add('ring-2', 'ring-brand')
       const t = setTimeout(() => el.classList.remove('ring-2', 'ring-brand'), 1800)
       return () => clearTimeout(t)
     }
-  }, [term])
+  }, [term, isPop])
 
   return (
     <div>
@@ -86,6 +88,7 @@ export default function Glossary({ term }: { term?: string }) {
         )
       })}
       {list.length === 0 && <p className="mt-10 text-center text-ink-3">没找到“{q}”。换个说法试试？</p>}
+      <BackToChapter />
     </div>
   )
 }

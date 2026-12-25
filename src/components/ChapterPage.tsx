@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, type ComponentType, type LazyExoticComponent
 import { CHAPTER_MAP, PARTS, neighbors } from '../data/curriculum'
 import { STAGES, STAGE_MAP } from '../data/pipeline'
 import { progress, useProgress } from '../lib/progress'
-import { href } from '../lib/router'
+import { clearChapterScroll, href } from '../lib/router'
 import { cv } from '../lib/color'
 import { BoardPills, BoardRail, useCurrentBoard } from './BoardRail'
 import { CIRCLED } from './Pipeline'
@@ -183,7 +183,10 @@ export function ChapterPage({ id }: { id: string }) {
             {next && (
               <a
                 href={href.chapter(next.id)}
-                onClick={() => progress.markRead(id)}
+                onClick={() => {
+                  progress.markRead(id)
+                  clearChapterScroll(id)
+                }}
                 className="group rounded-xl border border-line bg-card px-5 py-4 text-right transition-colors hover:border-brand"
               >
                 <div className="text-xs text-ink-3">下一节 →（同时标记本节已读）</div>

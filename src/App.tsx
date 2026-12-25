@@ -38,8 +38,8 @@ export default function App() {
         <PageColumn>
           {route.name === 'home' && <Home />}
           {route.name === 'overview' && <Overview />}
-          {route.name === 'glossary' && <Glossary term={route.term} />}
-          {route.name === 'math' && <MathSheet topic={route.topic} />}
+          {route.name === 'glossary' && <Glossary term={route.term} isPop={route.isPop} />}
+          {route.name === 'math' && <MathSheet topic={route.topic} isPop={route.isPop} />}
           {route.name === 'notfound' && (
             <p className="text-ink-2">
               这一页不存在。<a className="text-brand underline" href={href.home()}>回到首页</a>
