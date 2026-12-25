@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* 深色模式：由 <html class="dark"> 控制 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ═════════════════ 设计令牌 ═════════════════
+ * 设计概念：「Token 流过一台机器」
+ *  - 纸张：米白护眼 #FAF9F6，像一本印刷精良的技术书；
+ *  - 主线例句的每个 Token 有固定颜色（今天=蓝 天气=绿 很=橙 好=红），全书一致；
+ *  - 流水线六站各有一个站点色，章节、图表、导航条都沿用；
+ *  - 六个学习板块（卡点/本质/推演/代码/黑话/自测）各有一个板块色。
+ */
+:root {
+  --paper: #faf9f6;
+  --paper-2: #f3f1eb;
+  --paper-3: #e7e3d9;
+  --card: #fffefb;
+  --line: #e4e0d6;
+  --ink: #22201c;
+  --ink-2: #534f47;
+  --ink-3: #8a8579;
+
+  --brand: #3655d4;
+  --brand-soft: #e6eafb;
+  --mark: #ffe7a0;
+
+  --rose: #d24a5e;
+  --amber: #c27a0e;
+  --green: #1d8657;
+  --violet: #6d4ae0;
+  --slate: #56627a;
+
+  /* 流水线六站 */
+  --st-input: #56627a;
+  --st-tokenize: #c27a0e;
+  --st-embed: #1d8657;
+  --st-attention: #6d4ae0;
+  --st-ffn: #2f6bd8;
+  --st-output: #d24a5e;
+
+  /* 主线例句 Token 色 */
+  --tk-1: #2f6bd8;
+  --tk-2: #1d8a4e;
+  --tk-3: #d27a06;
+  --tk-4: #d23d5c;
+
+  --code-bg: #f6f4ee;
+  --code-com: #7a7260;
+  --shadow: 0 1px 2px rgb(60 50 30 / 0.05), 0 8px 24px -12px rgb(60 50 30 / 0.18);
+}
+.dark {
+  --paper: #191816;
+  --paper-2: #211f1c;
+  --paper-3: #2d2b27;
+  --card: #1f1d1a;
+  --line: #34312c;
+  --ink: #ebe6dc;
+  --ink-2: #bab3a6;
+  --ink-3: #8b8579;
+
+  --brand: #8ea2ff;
+  --brand-soft: #252b45;
+  --mark: rgb(214 160 40 / 0.32);
+
+  --rose: #f08a98;
+  --amber: #ebb04d;
+  --green: #5fca95;
+  --violet: #ac96ff;
+  --slate: #a2acc0;
+
+  --st-input: #a2acc0;
+  --st-tokenize: #ebb04d;
+  --st-embed: #5fca95;
+  --st-attention: #ac96ff;
+  --st-ffn: #7eaaf5;
+  --st-output: #f08a98;
+
+  --tk-1: #7eaaf5;
+  --tk-2: #66cf91;
+  --tk-3: #f0ac4f;
+  --tk-4: #f2869d;
+
+  --code-bg: #1d1c19;
+  --code-com: #9c9480;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-rose: var(--rose);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+  --color-violet: var(--violet);
+  --color-slate: var(--slate);
+  --color-code: var(--code-bg);
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: 8.5rem;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.9;
+}
+::selection {
+  background: var(--mark);
+}
+
+/* ═════════════════ 着色工具 ═════════════════
+ * 在元素上设置 style={{ '--c': 'var(--st-embed)' }}，再配合下面的类：
+ *   .c-text  文字用该色   .c-solid 实心底   .c-tint 浅色底 + 同色描边   .c-line 只描边
+ */
+.c-text { color: var(--c); }
+.c-solid { background: var(--c); color: var(--card); border-color: var(--c); }
+.c-tint {
+  background: color-mix(in srgb, var(--c) 11%, var(--card));
+  border-color: color-mix(in srgb, var(--c) 42%, transparent);
+}
+.c-line { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.c-bar { background: color-mix(in srgb, var(--c) 70%, transparent); }
+
+/* ═════════════════ 正文排版（.book） ═════════════════
+ * 章节正文直接写语义 HTML（p / h3 / ul / strong …），样式在这里统一收口。
+ */
+.book { color: var(--ink); letter-spacing: 0.01em; }
+/* 普通页面（全景图等）直接写 h2；章节页的 h2 由 <Board> 自带样式 */
+.book > h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 3rem;
+  margin-bottom: 0.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.book > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.book p { text-align: justify; }
+.book p + p,
+.book p + ul,
+.book p + ol,
+.book ul + p,
+.book ol + p { margin-top: 1.1em; }
+.book h3 {
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: 2.4rem;
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+.book h3::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--brand);
+  transform: translateY(-0.12rem);
+}
+.book strong {
+  font-weight: 700;
+  color: var(--ink);
+  background: linear-gradient(transparent 60%, var(--mark) 60%);
+  padding: 0 1px;
+}
+.book em { font-style: normal; color: var(--brand); font-weight: 600; }
+.book ul, .book ol { padding-left: 1.4em; }
+.book ul { list-style: disc; }
+.book ol { list-style: decimal; }
+.book li + li { margin-top: 0.4em; }
+.book li::marker { color: var(--ink-3); }
+.book a.link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.book code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+}
+.book .formula {
+  display: block;
+  margin: 1.4em auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.6em 1.3em;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  text-align: center;
+}
+[data-board] { scroll-margin-top: 8.5rem; }
+
+/* Python 代码高亮（自研极简 tokenizer 输出的 class） */
+.tok-kw { color: #a3418a; font-weight: 600; }
+.tok-str { color: #3b7a26; }
+.tok-num { color: #b05a0c; }
+.tok-com { color: var(--code-com); }
+.tok-fn { color: #2a5bb5; }
+.tok-builtin { color: #0d7c88; }
+.dark .tok-kw { color: #e39bd2; }
+.dark .tok-str { color: #a6d98a; }
+.dark .tok-num { color: #f3b47a; }
+.dark .tok-fn { color: #8fb6ff; }
+.dark .tok-builtin { color: #72d1d8; }
+
+/* 折叠卡片的三角 */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .fold-arrow { transform: rotate(90deg); }
+
+/* 打印友好：只留正文 */
+@media print {
+  aside, header, nav, .no-print { display: none !important; }
+  main { margin: 0 !important; padding: 0 !important; }
+  details { display: block; }
+  details > *:not(summary) { display: block !important; }
+}
